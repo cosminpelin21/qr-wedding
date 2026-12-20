@@ -6,6 +6,7 @@ import Gallery from "./components/Gallery";
 import Lightbox from "./components/Lightbox";
 import QrModal from "./components/QrModal";
 import AdminGenerator from "./components/AdminGenerator";
+import AdminDashboard from "./components/AdminDashboard";
 
 export default function App() {
   const eventId = useMemo(() => getEventId(), []);
