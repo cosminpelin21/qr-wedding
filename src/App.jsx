@@ -5,9 +5,14 @@ import UploadBox from "./components/UploadBox";
 import Gallery from "./components/Gallery";
 import Lightbox from "./components/Lightbox";
 import QrModal from "./components/QrModal";
+import AdminGenerator from "./components/AdminGenerator";
 
 export default function App() {
   const eventId = useMemo(() => getEventId(), []);
+  const isAdmin = useMemo(() => {
+  const params = new URLSearchParams(window.location.search);
+    return params.get("admin") === "1";
+  }, []);
   const [photos, setPhotos] = useState([]);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -61,6 +66,7 @@ export default function App() {
   }, [fetchPhotos]);
 
   const handleUpload = async (files) => {
+
     if (!eventId || files.length === 0) return;
     setUploading(true);
     setError("");
@@ -86,6 +92,10 @@ export default function App() {
     setUploading(false);
     await fetchPhotos();
   };
+
+  if (isAdmin) {
+    return <AdminGenerator />;
+  }
 
   if (!eventId) {
     return (
