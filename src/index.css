@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #faf8f5;
+  color: #2c2623;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.center {
+  text-align: center;
+  padding-top: 80px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #6b615c;
+  font-size: 1rem;
+}
+
+.hint-box {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: #6b615c;
+}
+
+.hint-box a {
+  color: #8c5a3c;
+  font-weight: 600;
+}
+
+.upload-box {
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed #d4c8c0;
+  border-radius: 16px;
+  padding: 24px 16px;
+  margin-bottom: 28px;
+}
+
+.upload-btn {
+  background: #8c5a3c;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upload-btn:active {
+  transform: scale(0.98);
+}
+
+.upload-hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #7d726c;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #7d726c;
+  padding: 32px 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.gallery-item {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ebe4de;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item {
+  cursor: pointer;
+}
+
+.status-msg {
+  text-align: center;
+  color: #8c5a3c;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.error-msg {
+  text-align: center;
+  color: #b42318;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 13, 12, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.lightbox-content {
+  max-width: 92vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #f5f2ef;
+}
+
+.lightbox-counter {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.lightbox-download {
+  background: #8c5a3c;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+.share-qr-btn {
+  margin-top: 12px;
+  background: transparent;
+  color: #8c5a3c;
+  border: 1px solid #d4c8c0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.share-qr-btn:hover {
+  background: #f3ece7;
+}
+
+.qr-modal {
+  background: #ffffff;
+  color: #2c2623;
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+}
+
+.qr-modal h2 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.qr-subtitle {
+  font-size: 0.9rem;
+  color: #6b615c;
+  margin-bottom: 16px;
+}
+
+.qr-image-wrap {
+  background: #faf8f5;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.qr-image-wrap img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.qr-url {
+  font-size: 0.78rem;
+  color: #7d726c;
+  word-break: break-all;
+  margin-bottom: 18px;
+}
+
+.qr-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.qr-btn {
+  background: #f3ece7;
+  color: #2c2623;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.qr-btn-primary {
+  background: #8c5a3c;
+  color: #fff;
+}
