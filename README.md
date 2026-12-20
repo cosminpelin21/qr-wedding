@@ -1,16 +1,19 @@
-# React + Vite
+# QR Wedding Photo Album
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> A multi-event web app for collecting and sharing wedding photos through scannable QR codes—no guest accounts required.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Overview
 
-## React Compiler
+Guests simply scan the QR code at their table to open the event's gallery and upload photos directly from their phone. Every event runs on a single deployment and Supabase Storage bucket, neatly isolated via the `?event=<slug>` URL parameter.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key Highlights
 
-## Expanding the ESLint configuration
+- **Frictionless guest experience** — Instant access to upload multiple photos, take new ones on the spot, browse the gallery, and view images in fullscreen.
+- **Protected Admin Dashboard (`?admin=1`)** — Email/password login via Supabase Auth to create events, manage existing albums, copy links, and generate printable QR codes.
+- **Scalable multi-event setup** — Launch new wedding albums in seconds without creating new projects or redeploying.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+
+`React` · `Vite` · `Supabase (Postgres, Storage, Auth)` · `qrcode` · `Vercel`
